@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Integrity check</h1>
+{% if result == "intact" %}
+  <div class="alert alert-success">Chain intact.</div>
+{% else %}
+  <div class="alert alert-danger">Broken at entry #{{ broken_id }}.</div>
+{% endif %}
+{% endblock %}

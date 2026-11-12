@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Respond to flaw — {{ flaw.category }}</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<p><strong>Evidence:</strong> {{ flaw.evidence }}</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Response</label>
+    <select name="choice" class="form-select">
+      <option value="accept_revise">Accept and revise</option>
+      <option value="rebut">Rebut with evidence</option>
+      <option value="escalate">Escalate</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Text (rebuttal or explanation)</label>
+    <textarea name="text" class="form-control" rows="3"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Revised option (JSON, for accept-and-revise)</label>
+    <textarea name="revised_option" class="form-control" rows="4"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Invoice {{ invoice.number }}</h1>
+<p class="text-muted">{{ invoice.supplier.name }} · {{ invoice.status }} · {{ invoice.match_result }}</p>
+<p>Payable total: <strong>{{ invoice.payable_total }}</strong></p>
+{% if invoice.flags %}
+  <h2 class="h6">Flags</h2>
+  <ul>{% for flag in invoice.flags %}<li>{{ flag }}</li>{% endfor %}</ul>
+{% endif %}
+{% if invoice.status == "Captured" %}
+  <a class="btn btn-primary" href="{% url 'payments:run_match' invoice.id %}">Run three-way match</a>
+{% endif %}
+{% endblock %}

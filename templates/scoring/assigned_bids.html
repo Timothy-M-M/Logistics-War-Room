@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Bids to score</h1>
+<table class="table table-striped">
+  <thead><tr><th>Tender</th><th>Supplier</th><th>Total</th><th>Lead days</th></tr></thead>
+  <tbody>
+  {% for bid in bids %}
+    <tr><td>{{ bid.tender.title }}</td><td>{{ bid.supplier.name }}</td><td>{{ bid.total_price }}</td><td>{{ bid.lead_days }}</td></tr>
+  {% empty %}
+    <tr><td colspan="4">No bids to score.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

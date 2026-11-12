@@ -1,0 +1,12 @@
+{
+  "name": "vessel_delay_02",
+  "vessel": "MV SOUTHSTAR",
+  "voyage": "092W",
+  "description": "Synthetic vessel-delay scenario used for evaluation (not a live AIS feed).",
+  "events": [
+    {
+      "eta_slip_hours": 8,
+      "anchor_wait_hours": 10
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Receive goods</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">LPO</label>
+    <select name="lpo_id" class="form-select">
+      {% for lpo in lpos %}<option value="{{ lpo.id }}">{{ lpo.number }}</option>{% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Record receipt</button>
+  <p class="text-muted small mt-2">A full line-by-line receipt form appears once an LPO is selected.</p>
+</form>
+{% endblock %}

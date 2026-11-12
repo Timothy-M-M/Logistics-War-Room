@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Contracts and LPOs</h1>
+<table class="table table-striped">
+  <thead><tr><th>Number</th><th>Contract</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for lpo in lpos %}
+    <tr><td>{{ lpo.number }}</td><td>#{{ lpo.contract_id }}</td><td>{{ lpo.status }}</td><td><a href="{% url 'contracts:lpo_detail' lpo.id %}">View</a></td></tr>
+  {% empty %}
+    <tr><td colspan="4">No LPOs.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">My bids</h1>
+<table class="table table-striped">
+  <thead><tr><th>Tender</th><th>Total</th><th>Lead days</th><th>Submitted</th></tr></thead>
+  <tbody>
+  {% for bid in bids %}
+    <tr>
+      <td>{{ bid.tender.title }}</td>
+      <td>{{ bid.total_price }}</td>
+      <td>{{ bid.lead_days }}</td>
+      <td>{{ bid.submitted_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No bids yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

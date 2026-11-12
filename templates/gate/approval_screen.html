@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">{{ rec.type|title }} recommendation #{{ rec.id }}</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5">Recommendation</h2>
+  <pre class="bg-light p-2">{{ rec.option }}</pre>
+</div></div>
+
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5">Challenge from the review agent</h2>
+  {% for flaw in flaws %}
+    <div class="border rounded p-2 mb-2">
+      <strong>{{ flaw.category }}</strong> ({{ flaw.severity }}, {{ flaw.status }})
+      <p class="mb-1"><small>{{ flaw.evidence }}</small></p>
+      <p class="mb-0"><small>Suggested fix: {{ flaw.suggested_fix }}</small></p>
+      {% if flaw.status == "Open" %}
+        <a class="btn btn-sm btn-outline-secondary mt-2" href="{% url 'gate:respond_to_flaw' flaw.id %}">Respond</a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="text-muted">No flaws raised.</p>
+  {% endfor %}
+</div></div>
+
+<div class="card"><div class="card-body">
+  <h2 class="h5">Decision</h2>
+  {% if rec.gate_status == "Cleared" %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-2">
+        <label class="form-label">Reason (required to reject or return)</label>
+        <textarea name="reason" class="form-control" rows="2"></textarea>
+      </div>
+      <button name="decision" value="approve" class="btn btn-success">Approve</button>
+      <button name="decision" value="reject" class="btn btn-danger">Reject</button>
+      <button name="decision" value="return" class="btn btn-outline-secondary">Return</button>
+    </form>
+  {% else %}
+    <div class="alert alert-warning">Approval is blocked unless the gate is Cleared (current: {{ rec.gate_status }}).</div>
+  {% endif %}
+</div></div>
+{% endblock %}

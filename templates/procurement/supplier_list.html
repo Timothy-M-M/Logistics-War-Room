@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Suppliers</h1>
+<table class="table table-striped">
+  <thead><tr><th>Name</th><th>Registration</th><th>Tax PIN</th><th>Email</th><th></th></tr></thead>
+  <tbody>
+  {% for supplier in suppliers %}
+    <tr>
+      <td>{{ supplier.name }}</td>
+      <td>{{ supplier.registration_no }}</td>
+      <td>{{ supplier.tax_pin }}</td>
+      <td>{{ supplier.email }}</td>
+      <td><a href="{% url 'procurement:supplier_detail' supplier.id %}">View</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No suppliers yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

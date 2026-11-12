@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Decision trail</h1>
+<form method="get" class="row g-2 align-items-end mb-3">
+  <div class="col-md-3"><label class="form-label">Subject type</label><input name="subject_type" value="{{ subject_type }}" class="form-control" placeholder="tender / incident"></div>
+  <div class="col-md-3"><label class="form-label">Subject id</label><input name="subject_id" value="{{ subject_id }}" class="form-control"></div>
+  <div class="col-md-2"><button type="submit" class="btn btn-primary">Search</button></div>
+  {% if entries %}<div class="col-md-2"><a class="btn btn-outline-secondary" href="{% url 'audit:trail_export' %}?subject_type={{ subject_type }}&subject_id={{ subject_id }}">Export CSV</a></div>{% endif %}
+</form>
+
+{% if summary %}
+  <h2 class="h6">Plain-language summary</h2>
+  <ul>{% for line in summary %}<li>{{ line }}</li>{% endfor %}</ul>
+{% endif %}
+
+<table class="table table-sm">
+  <thead><tr><th>#</th><th>Time</th><th>Actor</th><th>Action</th><th>Hash</th></tr></thead>
+  <tbody>
+  {% for entry in entries %}
+    <tr><td>{{ entry.id }}</td><td>{{ entry.created_at|date:"Y-m-d H:i:s" }}</td><td>{{ entry.actor_kind }}</td><td>{{ entry.action }}</td><td><code>{{ entry.hash|slice:":12" }}…</code></td></tr>
+  {% empty %}
+    <tr><td colspan="5">No entries.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

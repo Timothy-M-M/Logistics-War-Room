@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Evaluation runs</h1>
+<a class="btn btn-outline-secondary mb-3" href="{% url 'evaluation:export' %}">Export CSV</a>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Label</th><th>Subject</th><th>Sandbox</th><th>Changed</th></tr></thead>
+  <tbody>
+  {% for run in runs %}
+    <tr><td>{{ run.id }}</td><td>{{ run.label }}</td><td>{% if run.incident %}incident #{{ run.incident_id }}{% else %}tender #{{ run.tender_id }}{% endif %}</td><td>{{ run.sandbox }}</td><td>{{ run.changed }}</td></tr>
+  {% empty %}
+    <tr><td colspan="5">No runs.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

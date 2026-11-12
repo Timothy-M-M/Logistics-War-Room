@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Invoices and payments</h1>
+<table class="table table-striped">
+  <thead><tr><th>Number</th><th>Supplier</th><th>Amount</th><th>Match</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for invoice in invoices %}
+    <tr>
+      <td>{{ invoice.number }}</td>
+      <td>{{ invoice.supplier.name }}</td>
+      <td>{{ invoice.amount }}</td>
+      <td>{{ invoice.match_result }}</td>
+      <td>{{ invoice.status }}</td>
+      <td><a href="{% url 'payments:invoice_detail' invoice.id %}">View</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No invoices.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

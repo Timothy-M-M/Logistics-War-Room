@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Awards waiting</h1>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Tender</th><th>Gate</th><th>Decision</th><th></th></tr></thead>
+  <tbody>
+  {% for rec in recs %}
+    <tr>
+      <td>{{ rec.id }}</td>
+      <td>{{ rec.tender.reference|default:"" }}</td>
+      <td>{{ rec.gate_status }}</td>
+      <td>{{ rec.decision }}</td>
+      <td><a href="{% url 'gate:approval_screen' rec.id %}">Review</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">Nothing waiting.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

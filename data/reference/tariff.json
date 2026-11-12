@@ -1,0 +1,29 @@
+[
+  {
+    "carrier": "Oceanic Freight Ltd",
+    "version": "2026.1",
+    "captured_on": "2026-01-01",
+    "source": "Synthetic tariff used for evaluation (clearly labelled; no real carrier rates)",
+    "lines": [
+      {"container_size": "20", "container_type": "dry", "kind": "demurrage", "free_days": 4, "from_day": 1, "to_day": 4, "daily_rate": 150.00},
+      {"container_size": "20", "container_type": "dry", "kind": "demurrage", "free_days": 4, "from_day": 5, "to_day": 9, "daily_rate": 200.00},
+      {"container_size": "20", "container_type": "dry", "kind": "detention", "free_days": 4, "from_day": 1, "to_day": 4, "daily_rate": 120.00},
+      {"container_size": "20", "container_type": "dry", "kind": "detention", "free_days": 4, "from_day": 5, "to_day": 9, "daily_rate": 180.00},
+
+      {"container_size": "40", "container_type": "dry", "kind": "demurrage", "free_days": 4, "from_day": 1, "to_day": 4, "daily_rate": 200.00},
+      {"container_size": "40", "container_type": "dry", "kind": "demurrage", "free_days": 4, "from_day": 5, "to_day": 9, "daily_rate": 260.00},
+      {"container_size": "40", "container_type": "dry", "kind": "detention", "free_days": 4, "from_day": 1, "to_day": 4, "daily_rate": 160.00},
+      {"container_size": "40", "container_type": "dry", "kind": "detention", "free_days": 4, "from_day": 5, "to_day": 9, "daily_rate": 220.00},
+
+      {"container_size": "40HC", "container_type": "dry", "kind": "demurrage", "free_days": 4, "from_day": 1, "to_day": 4, "daily_rate": 220.00},
+      {"container_size": "40HC", "container_type": "dry", "kind": "demurrage", "free_days": 4, "from_day": 5, "to_day": 9, "daily_rate": 280.00},
+      {"container_size": "40HC", "container_type": "dry", "kind": "detention", "free_days": 4, "from_day": 1, "to_day": 4, "daily_rate": 180.00},
+      {"container_size": "40HC", "container_type": "dry", "kind": "detention", "free_days": 4, "from_day": 5, "to_day": 9, "daily_rate": 240.00},
+
+      {"container_size": "40", "container_type": "reefer", "kind": "demurrage", "free_days": 3, "from_day": 1, "to_day": 3, "daily_rate": 320.00},
+      {"container_size": "40", "container_type": "reefer", "kind": "demurrage", "free_days": 3, "from_day": 4, "to_day": 8, "daily_rate": 400.00},
+      {"container_size": "40", "container_type": "reefer", "kind": "detention", "free_days": 3, "from_day": 1, "to_day": 3, "daily_rate": 280.00},
+      {"container_size": "40", "container_type": "reefer", "kind": "detention", "free_days": 3, "from_day": 4, "to_day": 8, "daily_rate": 360.00}
+    ]
+  }
+]

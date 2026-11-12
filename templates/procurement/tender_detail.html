@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ tender.reference }} — {{ tender.title }}</h1>
+<p class="text-muted">{{ tender.status }} · budget {{ tender.budget_ceiling }} {{ tender.currency }} · closes {{ tender.closing_at|date:"Y-m-d H:i" }}</p>
+
+<h2 class="h5 mt-4">Specification lines</h2>
+<table class="table table-sm">
+  <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Required</th></tr></thead>
+  <tbody>
+  {% for line in tender.spec_lines.all %}
+    <tr><td>{{ line.item }}</td><td>{{ line.quantity }}</td><td>{{ line.unit }}</td><td>{{ line.required_date }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="h5 mt-4">Criteria</h2>
+<ul class="list-inline">
+  {% for c in tender.criteria.all %}
+    <li class="list-inline-item badge bg-secondary">{{ c.name }} ({{ c.kind }}) {{ c.weight }}%</li>
+  {% endfor %}
+</ul>
+
+<h2 class="h5 mt-4">Bids</h2>
+<table class="table table-sm">
+  <thead><tr><th>Supplier</th><th>Total</th><th>Lead days</th></tr></thead>
+  <tbody>
+  {% for bid in bids %}
+    <tr><td>{{ bid.supplier.name }}</td><td>{{ bid.total_price }}</td><td>{{ bid.lead_days }}</td></tr>
+  {% empty %}
+    <tr><td colspan="3">No bids yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

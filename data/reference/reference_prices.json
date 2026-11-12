@@ -1,0 +1,7 @@
+[
+  {"item": "Steel coil - cold rolled", "low": 1150.00, "high": 1350.00, "source": "Synthetic reference prices (evaluation data)", "source_date": "2026-01-01"},
+  {"item": "Pneumatic tyre - radial", "low": 80.00, "high": 110.00, "source": "Synthetic reference prices (evaluation data)", "source_date": "2026-01-01"},
+  {"item": "Generator set - diesel", "low": 4200.00, "high": 5600.00, "source": "Synthetic reference prices (evaluation data)", "source_date": "2026-01-01"},
+  {"item": "Coffee - green beans", "low": 4.50, "high": 6.20, "source": "Synthetic reference prices (evaluation data)", "source_date": "2026-01-01"},
+  {"item": "Ceramic floor tile", "low": 9.00, "high": 14.00, "source": "Synthetic reference prices (evaluation data)", "source_date": "2026-01-01"}
+]

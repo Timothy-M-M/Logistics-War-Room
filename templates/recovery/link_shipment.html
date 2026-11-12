@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Link shipment to LPO</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <div class="row g-3">
+    <div class="col-md-3"><label class="form-label">LPO</label><select name="lpo_id" class="form-select">{% for lpo in lpos %}<option value="{{ lpo.id }}">{{ lpo.number }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">Vessel</label><input name="vessel" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Voyage</label><input name="voyage" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Carrier</label><input name="carrier" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Original ETA</label><input name="original_eta" type="datetime-local" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Current ETA</label><input name="current_eta" type="datetime-local" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Free time (days)</label><input name="free_time_days" type="number" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">Container number</label><input name="container_number" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Size</label><select name="container_size" class="form-select"><option>20</option><option>40</option><option>40HC</option></select></div>
+    <div class="col-md-3"><label class="form-label">Type</label><select name="container_type" class="form-select"><option>dry</option><option>reefer</option></select></div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-3">Link</button>
+</form>
+{% endblock %}

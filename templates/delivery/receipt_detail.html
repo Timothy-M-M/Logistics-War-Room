@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Delivery #{{ delivery.id }}</h1>
+<p class="text-muted">{{ delivery.lpo.number }} · received {{ delivery.received_on }}</p>
+<table class="table table-sm">
+  <thead><tr><th>Line</th><th>Received</th><th>Accepted</th><th>Result</th></tr></thead>
+  <tbody>
+  {% for inspection in delivery.inspections.all %}
+    <tr><td>{{ inspection.lpo_line.spec_line.item }}</td><td>{{ inspection.quantity_received }}</td><td>{{ inspection.quantity_accepted }}</td><td>{{ inspection.result }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

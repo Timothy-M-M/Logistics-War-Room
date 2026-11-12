@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Finalise contract — negotiation #{{ negotiation.id }}</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <div class="row g-3">
+    <div class="col-md-3"><label class="form-label">Value</label><input name="value" type="number" step="0.01" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Currency</label><select name="currency" class="form-select"><option>KES</option><option>USD</option></select></div>
+    <div class="col-md-3"><label class="form-label">Expires on</label><input name="expires_on" type="date" class="form-control"></div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-3">Finalise</button>
+</form>
+{% endblock %}

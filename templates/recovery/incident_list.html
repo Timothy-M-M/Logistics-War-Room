@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Incidents</h1>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Trigger</th><th>Status</th><th>Raised</th><th></th></tr></thead>
+  <tbody>
+  {% for incident in incidents %}
+    <tr>
+      <td>{{ incident.id }}</td>
+      <td>{{ incident.trigger }}</td>
+      <td>{{ incident.status }}</td>
+      <td>{{ incident.raised_at|date:"Y-m-d H:i" }}</td>
+      <td><a href="{% url 'recovery:incident_detail' incident.id %}">View</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No incidents.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

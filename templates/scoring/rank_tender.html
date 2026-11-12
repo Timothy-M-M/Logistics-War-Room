@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Rank bids — {{ tender.reference }}</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary">Run benchmark &amp; rank</button>
+</form>
+{% if result %}
+  <h2 class="h5 mt-4">Ranking</h2>
+  <table class="table table-sm">
+    <thead><tr><th>#</th><th>Supplier</th><th>Technical</th><th>Benchmark</th><th>Price</th><th>Delivery</th><th>Total</th></tr></thead>
+    <tbody>
+    {% for bid, tech, bench, price, delivery, total in result.rankings %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ bid.supplier.name }}</td><td>{{ tech }}</td><td>{{ bench }}</td><td>{{ price }}</td><td>{{ delivery }}</td><td>{{ total }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="alert alert-success">Award draft: {{ result.draft.top_supplier }}</div>
+{% endif %}
+{% endblock %}

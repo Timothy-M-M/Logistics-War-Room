@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Evaluation result</h1>
+<p>Gate-on changed what the person sees: <strong>{{ on.changed }}</strong></p>
+<h2 class="h6">Gate off</h2>
+<pre class="bg-light p-2">{{ off.option_shown }}</pre>
+<h2 class="h6">Gate on</h2>
+<pre class="bg-light p-2">{{ on.option_shown }}</pre>
+{% endblock %}
