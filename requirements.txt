@@ -1,3 +1,15 @@
 Django>=5.2,<5.3
+
+# PostgreSQL (production database)
+dj-database-url>=2.2
+psycopg[binary]>=3.1
+
+# Background tasks (Redis + Celery)
+celery>=5.4
+redis>=5.0
+
+# Production WSGI server (used inside the Docker image)
+gunicorn>=22.0
+
 # Optional: uncomment to render native PDF reports (LPO, inspection report, log export).
 # reportlab>=4.2

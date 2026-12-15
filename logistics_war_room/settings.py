@@ -12,6 +12,8 @@ so switching engines requires no code change).
 import os
 from pathlib import Path
 
+import dj_database_url
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
@@ -83,14 +85,17 @@ WSGI_APPLICATION = "logistics_war_room.wsgi.application"
 ASGI_APPLICATION = "logistics_war_room.asgi.application"
 
 # ---------------------------------------------------------------------------
-# Database. SQLite now, PostgreSQL later (SDS 3.4). All access goes through
-# the ORM so the swap is a settings change, not a code change.
+# Database. SQLite for development/evaluation, PostgreSQL for deployment (set
+# DATABASE_URL). Every query goes through the ORM, so the swap is a settings
+# change, not a code change.
 # ---------------------------------------------------------------------------
 if os.environ.get("DATABASE_URL"):
-    # Accepts a Postgres URL such as postgresql://user:pass@host:5432/dbname.
-    import dj_database_url  # noqa: F401  (optional dependency)
-
-    DATABASES = {"default": dj_database_url.config()}
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=os.environ.get("DATABASE_SSL", "0") == "1",
+        )
+    }
 else:
     DATABASES = {
         "default": {
@@ -169,3 +174,17 @@ PROMPT_DIR = BASE_DIR / "agents" / "prompts"
 # Uploaded files live outside the web root and are served by permission only.
 MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
+
+# ---------------------------------------------------------------------------
+# Background tasks (Celery). Redis is used as the broker and result backend.
+# The broker URL falls back to REDIS_URL for convenience.
+# ---------------------------------------------------------------------------
+CELERY_BROKER_URL = os.environ.get(
+    "CELERY_BROKER_URL", os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+)
+CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", CELERY_BROKER_URL)
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TASK_TIME_LIMIT = int(os.environ.get("CELERY_TASK_TIME_LIMIT", "600"))
+CELERY_TIMEZONE = TIME_ZONE

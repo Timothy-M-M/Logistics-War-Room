@@ -2,6 +2,7 @@
 
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
@@ -15,8 +16,15 @@ from .models import Bid, Supplier, Tender
 @login_required
 @role_required(ROLE_PROCUREMENT)
 def tender_list(request):
+    q = request.GET.get("q", "").strip()
     tenders = Tender.objects.all()
-    return render(request, "procurement/tender_list.html", {"tenders": tenders})
+    if q:
+        tenders = tenders.filter(
+            Q(reference__icontains=q) | Q(title__icontains=q) | Q(issuer__icontains=q)
+        )
+    # HTMX requests (the live search box) get just the table fragment.
+    template = "procurement/_tender_table.html" if request.headers.get("HX-Request") else "procurement/tender_list.html"
+    return render(request, template, {"tenders": tenders, "q": q})
 
 
 @login_required

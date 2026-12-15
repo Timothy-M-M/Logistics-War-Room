@@ -4,20 +4,17 @@
   <h1 class="h3">Tenders</h1>
   <a class="btn btn-primary" href="{% url 'procurement:tender_create' %}">New tender</a>
 </div>
-<table class="table table-striped">
-  <thead><tr><th>Reference</th><th>Title</th><th>Status</th><th>Closing</th><th></th></tr></thead>
-  <tbody>
-  {% for tender in tenders %}
-    <tr>
-      <td>{{ tender.reference }}</td>
-      <td>{{ tender.title }}</td>
-      <td>{{ tender.status }}</td>
-      <td>{{ tender.closing_at|date:"Y-m-d H:i" }}</td>
-      <td><a href="{% url 'procurement:tender_detail' tender.id %}">View</a></td>
-    </tr>
-  {% empty %}
-    <tr><td colspan="5">No tenders yet.</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
+
+<div class="mb-3" style="max-width: 420px;">
+  <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Search reference, title or issuer…"
+         hx-get="{% url 'procurement:tender_list' %}"
+         hx-trigger="keyup changed delay:300ms"
+         hx-target="#tender-table"
+         hx-indicator="#tender-search-indicator">
+  <div id="tender-search-indicator" class="htmx-indicator text-muted small mt-1">Searching…</div>
+</div>
+
+<div id="tender-table">
+  {% include "procurement/_tender_table.html" %}
+</div>
 {% endblock %}

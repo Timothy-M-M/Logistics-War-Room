@@ -82,9 +82,10 @@ what a role may use.
 ## Tech stack
 
 - **Django 5.2 LTS**, Python 3.12
-- **SQLite** for development/evaluation; **PostgreSQL** for deployment (every query
-  goes through the ORM)
-- **Bootstrap 5** server-rendered interface
+- **SQLite** for development/evaluation; **PostgreSQL** for deployment (set `DATABASE_URL`)
+- **Redis + Celery** for background tasks (async evaluation runs and the review gate)
+- **Bootstrap 5** + **HTMX** for a server-rendered, progressively enhanced interface
+- **Docker Compose** for consistent development and deployment
 - A model client that records the model name, prompt version and settings for every
   language-model call
 
@@ -119,6 +120,37 @@ Run the tests with `python manage.py test`.
 
 ---
 
+## Running with Docker
+
+```bash
+# Build and start the full stack: PostgreSQL + Redis + web + Celery worker
+docker compose up --build
+
+# In another terminal, load reference data and seed a demo
+docker compose exec web python manage.py load_reference_data
+docker compose exec web python manage.py seed_demo
+```
+
+The web service runs migrations on start and serves with Gunicorn at
+http://localhost:8000; a Celery worker runs alongside it. The Compose file wires
+PostgreSQL and Redis for you. Change the demo database credentials in
+`docker-compose.yml` if needed.
+
+### PostgreSQL
+
+SQLite is the zero-config default. To use PostgreSQL, point the app at a database
+URL — either in `docker-compose.yml` (already done) or in your environment:
+
+```bash
+export DATABASE_URL=postgresql://user:pass@host:5432/logistics_war_room
+python manage.py migrate
+```
+
+Every query goes through the ORM, so nothing else changes. Set `DATABASE_SSL=1`
+for a host that requires SSL.
+
+---
+
 ## Language-model configuration
 
 The agent layer calls a language model through one client. Set these environment
@@ -133,6 +165,33 @@ variables (or put them in `.env`, see `.env.example`):
 When `MODEL_API_KEY` is not set, the client runs in a clearly-labelled **offline
 mode** (recorded as `model="offline"` in the audit trail) so the system remains
 demonstrable end to end without an external service.
+
+---
+
+## Background tasks (Celery)
+
+Long model calls run in a Celery worker instead of blocking the page:
+
+- `evaluation.tasks.run_incident_evaluation(incident_id)` — runs a gate-on/gate-off
+  evaluation for an incident.
+- `gate.tasks.review_recommendation(recommendation_id)` — runs the adversarial review
+  gate for a recommendation.
+
+Start a worker with:
+
+```bash
+celery -A logistics_war_room worker --loglevel=info
+```
+
+The broker/result backend default to `redis://localhost:6379/0` (override with
+`REDIS_URL` or `CELERY_BROKER_URL`). Without Redis running, tasks are simply not
+dispatched — the rest of the app works unchanged.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request: it starts
+PostgreSQL and Redis services, installs dependencies, runs `manage.py check`,
+applies migrations against PostgreSQL, and runs the test suite.
 
 ---
 

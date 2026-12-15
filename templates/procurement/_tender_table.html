@@ -1,0 +1,16 @@
+<table class="table table-striped">
+  <thead><tr><th>Reference</th><th>Title</th><th>Status</th><th>Closing</th><th></th></tr></thead>
+  <tbody>
+  {% for tender in tenders %}
+    <tr>
+      <td>{{ tender.reference }}</td>
+      <td>{{ tender.title }}</td>
+      <td>{{ tender.status }}</td>
+      <td>{{ tender.closing_at|date:"Y-m-d H:i" }}</td>
+      <td><a href="{% url 'procurement:tender_detail' tender.id %}">View</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">{% if q %}No tenders match “{{ q }}”.{% else %}No tenders yet.{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
